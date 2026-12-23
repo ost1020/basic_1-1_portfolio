@@ -45,7 +45,7 @@
 
 - [x] 프로젝트 언어별 필터링 (`Array.filter`)
 - [x] 타이핑 효과 (`prefers-reduced-motion` 사용자는 건너뜀)
-- [ ] 폼 실제 전송
+- [x] 폼 실제 전송
 - [x] 시스템 다크 모드 감지 (`prefers-color-scheme`)
 
 ---
