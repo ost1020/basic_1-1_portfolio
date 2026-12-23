@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="국어교육 전공에서 개발자로 — ○○○의 포트폴리오">
+  <title>○○○ | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="module" src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- ===== Header / Nav ===== -->
+  <header class="header" id="header">
+    <nav class="nav" aria-label="주 메뉴">
+      <a href="#hero" class="nav__logo">○○○</a>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#skills" class="nav__link">Skills</a></li>
+        <li><a href="#projects" class="nav__link">Projects</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="다크 모드 전환">🌙</button>
+        <button type="button" class="nav__hamburger" id="nav-hamburger"
+                aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">
+          <span class="nav__bar"></span>
+          <span class="nav__bar"></span>
+          <span class="nav__bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <p class="hero__greeting">Hello!</p>
+      <h1 class="hero__title" id="hero-title">
+        저는 <span class="hero__typing" id="hero-typing">○○○</span>입니다.
+      </h1>
+      <p class="hero__desc">문장의 구조를 분석하던 눈으로, 이제 코드의 구조를 읽습니다.</p>
+      <div class="hero__cta">
+        <a href="#projects" class="btn btn--primary">View Projects</a>
+        <a href="#contact" class="btn btn--outline">Contact</a>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <h2 class="section__title" id="about-title">About Me</h2>
+      <div class="about__content">
+        <img src="images/profile.jpg" alt="○○○의 프로필 사진" class="about__img" width="240" height="240">
+        <div class="about__text">
+          <p>국어교육을 전공하며 문법과 어순을 분석해 왔고, 지금은 Codyssey 과정에서 소프트웨어를 배우고 있습니다.</p>
+          <p>코드가 메모리와 OS 위에서 실제로 어떻게 돌아가는지 이해하는 걸 좋아합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
+      <h2 class="section__title" id="skills-title">Skills</h2>
+      <ul class="skills__list">
+        <li class="skills__item">HTML5</li>
+        <li class="skills__item">CSS3</li>
+        <li class="skills__item">JavaScript</li>
+        <li class="skills__item">Python</li>
+        <li class="skills__item">Docker</li>
+        <li class="skills__item">Git / GitHub</li>
+        <li class="skills__item">Linux CLI</li>
+      </ul>
+    </section>
+
+    <!-- ===== Projects (GitHub API) ===== -->
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <h2 class="section__title" id="projects-title">Projects</h2>
+      <div class="projects__filter" id="projects-filter" role="group" aria-label="언어별 필터"></div>
+      <div class="projects__status" id="projects-status" role="status" aria-live="polite"></div>
+      <div class="projects__grid" id="projects-grid"></div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <h2 class="section__title" id="contact-title">Contact</h2>
+      <form class="contact__form" id="contact-form" novalidate>
+        <div class="form__group">
+          <label for="name" class="form__label">이름</label>
+          <input type="text" id="name" name="name" class="form__input"
+                 autocomplete="name" aria-describedby="name-error">
+          <p class="form__error" id="name-error"></p>
+        </div>
+
+        <div class="form__group">
+          <label for="email" class="form__label">이메일</label>
+          <input type="email" id="email" name="email" class="form__input"
+                 autocomplete="email" aria-describedby="email-error">
+          <p class="form__error" id="email-error"></p>
+        </div>
+
+        <div class="form__group">
+          <label for="message" class="form__label">메시지</label>
+          <textarea id="message" name="message" class="form__input" rows="5"
+                    aria-describedby="message-error"></textarea>
+          <p class="form__error" id="message-error"></p>
+        </div>
+
+        <button type="submit" class="btn btn--primary">Send</button>
+        <p class="form__success" id="form-success" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <small>&copy; 2026 ○○○</small>
+    <ul class="footer__social">
+      <li><a href="https://github.com/아이디" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="https://linkedin.com/in/아이디" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+    </ul>
+  </footer>
+
+  <button type="button" class="scroll-top" id="scroll-top" aria-label="맨 위로 이동">↑</button>
+</body>
+</html>
