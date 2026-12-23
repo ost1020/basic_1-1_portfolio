@@ -112,8 +112,13 @@
           <p class="form__error" id="message-error"></p>
         </div>
 
-        <button type="submit" class="btn btn--primary">Send</button>
-        <p class="form__success" id="form-success" role="status" aria-live="polite"></p>
+        <div class="form__honeypot" aria-hidden="true">
+          <label for="website">웹사이트</label>
+          <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button type="submit" class="btn btn--primary" id="form-submit">Send</button>
+        <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
       </form>
     </section>
   </main>
@@ -125,7 +130,6 @@
       <li><a href="https://github.com/ost1020" target="_blank" rel="noopener noreferrer">GitHub</a></li>
     </ul>
   </footer>
-
   <button type="button" class="scroll-top" id="scroll-top" aria-label="맨 위로 이동">↑</button>
 </body>
 </html>

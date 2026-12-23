@@ -152,6 +152,13 @@ button {
   color: #ffffff;
 }
 
+.btn:disabled,
+.btn:disabled:hover {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
 /* =========================================================
    4. Header & Nav (Flexbox) — Mobile First
    ========================================================= */
@@ -490,10 +497,28 @@ button {
   color: var(--color-error);
 }
 
-.form__success {
+.form__status {
+  min-height: 1.5rem;
   font-weight: 700;
-  color: var(--color-success);
   text-align: center;
+  color: var(--color-text-muted);
+}
+
+.form__status--success {
+  color: var(--color-success);
+}
+
+.form__status--error {
+  color: var(--color-error);
+}
+
+/* 사람 눈과 스크린리더에서는 숨기고, 봇만 채우도록 */
+.form__honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 /* Footer */
