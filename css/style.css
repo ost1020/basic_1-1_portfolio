@@ -304,6 +304,18 @@ button {
   margin-top: var(--space-sm);
 }
 
+.hero__typing.is-typing::after {
+  content: '|';
+  margin-left: 2px;
+  animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 /* About */
 .about__content {
   display: flex;
