@@ -23,7 +23,7 @@
 | 마크업 | HTML5 시맨틱 태그 (`header`, `nav`, `main`, `section`, `article`, `footer`), ARIA 속성 |
 | 스타일 | CSS3 (CSS 변수, Flexbox, Grid, 미디어 쿼리, transition, keyframes) |
 | 스크립트 | Vanilla JavaScript (ES6+ 모듈, `fetch`, `async/await`, Intersection Observer) |
-| 외부 API | GitHub REST API (`/users/ost1020/repos`) |
+| 외부 API | GitHub REST API (`/users/ost1020/repos`), Formspree (문의 메일 전송) |
 | 배포 | GitHub Pages |
 | 외부 리소스 | Google Fonts (Noto Sans KR) — 그 외 라이브러리·프레임워크 미사용 |
 
@@ -38,14 +38,16 @@
 - **다크 모드:** 토글 + localStorage 저장(새로고침 후 유지) + 시스템 설정 감지
 - **스크롤 애니메이션:** Intersection Observer 기반 페이드인
 - **폼 유효성 검사:** 필수값·이메일 형식·최소 길이 검증, 필드 옆 에러 메시지
+- **문의 메일 실제 전송:** Formspree 연동, 전송 중 버튼 비활성화, 실패 시 입력값 유지, 허니팟 스팸 방지
 - **GitHub API 연동:** 로딩 / 성공 / 빈 상태 / 에러(재시도) UI, 언어별 필터
+- **타이핑 효과:** Hero 이름이 한 글자씩 등장 (코드 포인트 단위 분할)
 - **접근성:** `aria-expanded`, `aria-invalid`, `aria-live`, `prefers-reduced-motion` 대응
 
 ### 보너스 과제
 
 - [x] 프로젝트 언어별 필터링 (`Array.filter`)
 - [x] 타이핑 효과 (`prefers-reduced-motion` 사용자는 건너뜀)
-- [x] 폼 실제 전송
+- [x] 폼 실제 전송 (Formspree, 허니팟 스팸 방지)
 - [x] 시스템 다크 모드 감지 (`prefers-color-scheme`)
 
 ---
@@ -59,6 +61,7 @@
 | Intersection Observer 임계값 | **0.2** (요소의 20%가 보일 때) | `js/config.js` → `REVEAL_THRESHOLD` |
 | API 요청 타임아웃 | 8초 | `js/config.js` → `REQUEST_TIMEOUT_MS` |
 | API 응답 캐시 | 10분 (sessionStorage) | `js/config.js` → `REPOS_CACHE_TTL_MS` |
+| 타이핑 속도 | 글자당 150ms | `js/config.js` → `TYPING_SPEED_MS` |
 
 ---
 
@@ -69,18 +72,23 @@ basic_1-1_portfolio/
 ├── index.html
 ├── css/
 │   └── style.css            # 디자인 토큰, 레이아웃, 반응형, 다크 테마
+├── docs/
+│   └── screenshots/         # README용 스크린샷
 ├── js/
+│   ├── theme-init.js        # 첫 페인트 전 테마 적용 (FOUC 방지, 동기 실행)
 │   ├── main.js              # 진입점: 모듈 초기화 (모듈별 에러 격리)
 │   ├── config.js            # 기준값 상수
 │   ├── api/
-│   │   └── github.js        # GitHub API 통신, 에러 분류, 캐시
+│   │   ├── github.js        # GitHub API 통신, 에러 분류, 캐시
+│   │   └── formspree.js     # 문의 메일 전송, 에러 분류
 │   ├── modules/
 │   │   ├── theme.js         # 다크 모드
 │   │   ├── nav.js           # 햄버거 메뉴, 부드러운 스크롤
 │   │   ├── scroll.js        # 네비 배경, 스크롤 탑
 │   │   ├── reveal.js        # 스크롤 애니메이션
-│   │   ├── form.js          # 폼 유효성 검사
-│   │   └── projects.js      # 프로젝트 상태 머신, 필터
+│   │   ├── form.js          # 폼 유효성 검사, 전송 상태
+│   │   ├── projects.js      # 프로젝트 상태 머신, 필터
+│   │   └── typing.js        # Hero 타이핑 효과
 │   └── utils/
 │       ├── storage.js       # localStorage 안전 래퍼
 │       ├── motion.js        # 모션 최소화 설정 감지
@@ -107,7 +115,7 @@ basic_1-1_portfolio/
 | 1 | 테마 토글 클릭 / OS 테마 변경 | `theme: 'light' \| 'dark'` | `<html data-theme>` 변경 → CSS 변수 전체 교체 |
 | 2 | 햄버거 클릭 / ESC / 링크 클릭 | `isMenuOpen: boolean` | 메뉴 표시, X 아이콘, `aria-expanded` |
 | 3 | scroll | `scrollY` | 헤더 배경, 스크롤 탑 버튼 노출 |
-| 4 | input / focusout / submit | `values`, `errors`, `touched`, `status` | 에러 메시지, 빨간 테두리, 성공 메시지 |
+| 4 | input / focusout / submit | `values`, `errors`, `touched`, `status: idle → submitting → success \| error` | 에러 메시지, 빨간 테두리, 버튼 비활성화, 성공·실패 메시지 |
 | 5 | 페이지 로드 / 재시도 클릭 | `status: idle → loading → success \| empty \| error` | 스피너 / 카드 / 빈 메시지 / 에러 + 재시도 버튼 |
 | 6 | 필터 버튼 클릭 | `filter: 'all' \| 언어` | 해당 언어 카드만 표시 |
 
