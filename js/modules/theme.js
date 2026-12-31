@@ -21,7 +21,9 @@ export const initTheme = () => {
   // [렌더링] 상태 → DOM 반영
   const render = () => {
     const isDark = theme === THEMES.DARK;
-    document.documentElement.dataset.theme = theme;
+    const root = document.documentElement;
+    root.classList.toggle('dark-mode', isDark); // 클래스 토글
+    root.dataset.theme = theme;                 // [data-theme="dark"] 변수용
     toggleBtn.textContent = isDark ? '☀️' : '🌙';
     toggleBtn.setAttribute('aria-label', isDark ? '라이트 모드로 전환' : '다크 모드로 전환');
   };

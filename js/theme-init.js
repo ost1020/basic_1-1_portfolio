@@ -5,7 +5,10 @@
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     const theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
     document.documentElement.dataset.theme = theme;
-  } catch {
+        document.documentElement.classList.toggle('dark-mode', theme === 'dark');
+  }
+  
+  catch {
     // 저장소 차단 환경 → theme.js가 이어서 처리
   }
 })();

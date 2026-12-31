@@ -39,7 +39,8 @@
   --transition: 0.3s ease;
 }
 
-[data-theme="dark"] {
+[data-theme="dark"],
+.dark-mode{
   --color-bg: #0f172a;
   --color-surface: #1e293b;
   --color-text: #e2e8f0;
